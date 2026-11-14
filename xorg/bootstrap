@@ -1,3 +1,7 @@
 ln -sf "$(realpath .xinitrc)" "$HOME"
-sudo mkdir -p /usr/share/X11/xkb/symbols/
-sudo ln -sf "$(realpath k6)" /usr/share/X11/xkb/symbols/
+
+# Tastaturlayout k6 und die Xorg-Tastaturkonfiguration. xkeyboard-config legt
+# /usr/share/X11/xkb als Symlink auf seinen Datenbaum an; kein mkdir davor, ein
+# echtes Verzeichnis an diesem Pfad blockiert jedes Upgrade des Pakets.
+sudo ln -sf "$(realpath k6)" /usr/share/X11/xkb/symbols/k6
+sudo ln -sf "$(realpath 10-k6-layout.conf)" /etc/X11/xorg.conf.d/10-k6-layout.conf
