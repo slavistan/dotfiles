@@ -193,12 +193,11 @@
   "workbench.editor.enablePreview": false,
   "chat.viewSessions.orientation": "stacked",
   "editor.aiStats.enabled": false,
-  "claudeCode.preferredLocation": "panel",
-  "claudeCode.selectedModel": "opus[1m]",
   "task.allowAutomaticTasks": "on",
   "[dart]": {
     "editor.defaultFormatter": "Dart-Code.dart-code",
   },
   "editor.dragAndDrop": false,
   "jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"],
+  "workbench.editor.useModal": "off",
 }
