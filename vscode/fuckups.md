@@ -1,1 +1,0 @@
-- settings.json und keybindings.json öffnen in diesem komischen Overlay-Editor; yeet
