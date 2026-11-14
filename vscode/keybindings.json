@@ -128,13 +128,7 @@
     "key": "ctrl+k ctrl+m",
     "command": "editor.action.format",
   },
-  {
-    /* Choose obscure hotkey to bind attach-to-debugger config to. To be used
-     * by xdotool to mimick the missing vscode cli integration so we can just
-     * start a debugging process via the shell. Utterly retarded. */
-    "key": "ctrl+shift+f5",
-    "command": "launches.PythonAttachDebuggerLocalhost56789",
-  },
+
   /* Nativate search results with ^n, ^p */
   {
     "key": "ctrl+n",
@@ -146,6 +140,7 @@
     "command": "multiCommand.previousSearchResult",
     "when": "sideBarFocus && activeViewlet == 'workbench.view.search'",
   },
+
   {
     // FIXME: Ctrl+r doesn't work :( have to use alt+r
     "key": "ctrl+r",
@@ -227,23 +222,25 @@
   {
     "key": "alt+j",
     "command": "notebook.cell.joinBelow",
-    "when": "notebookEditorFocused",
+    "when": "notebookCellEditorFocused && neovim.init && neovim.mode == 'normal'",
   },
   {
     "key": "alt+k",
     "command": "notebook.cell.joinAbove",
-    "when": "notebookEditorFocused",
+    "when": "notebookCellEditorFocused && neovim.init && neovim.mode == 'normal'",
   },
-  {
-    "key": "alt+l",
-    "command": "-toggleFindInSelection",
-    "when": "editorFocus",
-  },
+
   {
     "key": "ctrl+h",
-    "command": "workbench.action.navigateBack",
-    "when": "editorTextFocus && neovim.init && neovim.mode = 'insert' && editorLangId not in 'neovim.editorLangIdExclusions'",
+    "command": "workbench.action.navigateBackInNavigationLocations",
+    "when": "editorTextFocus && neovim.init && neovim.mode == 'normal'",
   },
+  // TODO: Forwärts navigieren fehlt.
+  // {
+  //   "key": "??",
+  //   "command": "workbench.action.navigateForwardInNavigationLocations",
+  //   "when": "editorTextFocus && neovim.init && neovim.mode == 'normal'",
+  // },
   /* Increase/decrease active vertical split's width. */
   {
     "key": "alt+f",
@@ -260,7 +257,7 @@
   {
     "key": "ctrl+shift+i",
     "command": "multiCommand.formatAndSortImports",
-    "when": "editorTextFocus",
+    "when": "editorTextFocus && neovim.init && neovim.mode == 'normal'",
   },
   /*
     Explorer:
@@ -284,4 +281,11 @@
     "key": "ctrl+shift+f",
     "command": "workbench.action.replaceInFiles",
   },
+{
+  "key": "shift+.",
+  "command": "vscode-neovim.send",
+  "args": ":",
+  "when": "notebookEditorFocused && !inputFocus && neovim.mode == normal"
+}
 ]
+

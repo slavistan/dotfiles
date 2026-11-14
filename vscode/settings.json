@@ -13,7 +13,7 @@
   /* Use the system's keyboard layout. Necessary for custom layouts. */
   "keyboard.dispatch": "keyCode",
 
-  "extensions.ignoreRecommendations": true,
+  "extensions.ignoreRecommendations": false,
   "editor.acceptSuggestionOnCommitCharacter": false,
   "editor.autoClosingBrackets": "never",
   "editor.autoClosingQuotes": "never",
@@ -40,7 +40,7 @@
   "editor.snippetSuggestions": "none",
   "editor.guides.indentation": false,
   "editor.formatOnSave": false,
-  "editor.detectIndentation": false,
+  "editor.detectIndentation": true,
 
   "explorer.confirmDragAndDrop": false,
   "explorer.compactFolders": false,
@@ -52,7 +52,7 @@
 
   "terminal.integrated.commandsToSkipShell": [
     /* Pass ctrl+p to shell. By default, this would open the command prompt. */
-    "-workbench.action.quickOpen",
+    // "-workbench.action.quickOpen",
   ],
 
   "terminal.integrated.shellIntegration.enabled": false,
@@ -78,8 +78,8 @@
     },
   },
 
-  "javascript.suggest.names": false,
-  "javascript.updateImportsOnFileMove.enabled": "never",
+  "js/ts.suggest.names": false,
+  "js/ts.updateImportsOnFileMove.enabled": "prompt",
   "[javascript]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
   },
@@ -135,7 +135,7 @@
     "asvetliakov.vscode-neovim": 1,
   },
 
-  "typescript.preferences.importModuleSpecifier": "relative",
+  "js/ts.preferences.importModuleSpecifier": "relative",
 
   "files.trimTrailingWhitespace": true,
 
@@ -199,9 +199,6 @@
   "[dart]": {
     "editor.defaultFormatter": "Dart-Code.dart-code",
   },
-"editor.dragAndDrop": false,
-"jupyter.widgetScriptSources": [
-    "jsdelivr.com",
-    "unpkg.com"
-],
+  "editor.dragAndDrop": false,
+  "jupyter.widgetScriptSources": ["jsdelivr.com", "unpkg.com"],
 }

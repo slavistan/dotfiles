@@ -42,6 +42,14 @@ if exists('g:vscode')
   set noincsearch " Fixes spurious crashes (sometimes?), see issues/2165#issuecomment-2337491521
   set virtualedit=block
 
+  " Repariert :w in vscode-Notebookzellen: die Extension ruft workspace.save mit
+  " der Zell-URI auf, die vscode keinem Editor zuordnet. Stattdessen das
+  " Notebook speichern wie Ctrl+s.
+  augroup VscodeNotebookWrite
+    autocmd!
+    autocmd BufWriteCmd vscode-notebook-cell:/* call VSCodeCall('workbench.action.files.save')
+  augroup END
+
   nnoremap <Leader>yy ^yg_
   nnoremap <Leader>dd ^dg_
 
