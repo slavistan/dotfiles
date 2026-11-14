@@ -281,11 +281,10 @@
     "key": "ctrl+shift+f",
     "command": "workbench.action.replaceInFiles",
   },
-{
-  "key": "shift+.",
-  "command": "vscode-neovim.send",
-  "args": ":",
-  "when": "notebookEditorFocused && !inputFocus && neovim.mode == normal"
-}
+  {
+    "key": "shift+.",
+    "command": "vscode-neovim.send",
+    "args": ":",
+    "when": "notebookEditorFocused && !inputFocus && neovim.mode == normal",
+  },
 ]
-
